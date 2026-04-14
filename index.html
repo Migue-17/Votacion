@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encuesta</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      font-size: 24px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    button:disabled {
+      background: #999;
+      cursor: not-allowed;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Encuesta</h1>
+    <p>¿Te gusta esta propuesta?</p>
+
+    <button id="btnVotar" onclick="votar()">Votar 👍</button>
+
+    <div class="result" id="resultado"></div>
+  </div>
+
+  <script>
+    let votos = localStorage.getItem("votos")
+      ? parseInt(localStorage.getItem("votos"))
+      : 0;
+
+    const boton = document.getElementById("btnVotar");
+
+    function votar() {
+      if (localStorage.getItem("yaVoto") === "true") {
+        alert("Ya votaste 😅");
+        return;
+      }
+
+      votos++;
+      localStorage.setItem("votos", votos);
+      localStorage.setItem("yaVoto", "true");
+
+      boton.disabled = true;
+
+      mostrarResultado();
+    }
+
+    function mostrarResultado() {
+      let mensaje = "Total de votos: " + votos;
+
+      if (localStorage.getItem("yaVoto") === "true") {
+        mensaje += "<br>Ya registraste tu voto ✔️";
+        boton.disabled = true;
+      }
+
+      document.getElementById("resultado").innerHTML = mensaje;
+    }
+
+    // Mostrar al cargar
+    mostrarResultado();
+  </script>
+
+</body>
+</html>
+
